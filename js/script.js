@@ -70,10 +70,10 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 
 /* ---------- Forms (contact + developer application) ----------
    Emails are sent with Web3Forms (free, works on any host, including InfinityFree).
-   The access key below is public by design (it can only send mail to suchobeast08@gmail.com).
+   The access key below is public by design (it can only send mail to suchobeast.studios@gmail.com).
    (If the key is ever replaced by 'PASTE...', the form falls back to FormSubmit.) */
 const WEB3FORMS_KEY = '5e6a5981-7ba7-4de5-876f-fa0874c2532c';
-const CONTACT_EMAIL = 'suchobeast-studios@gmail.com';
+const CONTACT_EMAIL = 'suchobeast.studios@gmail.com';
 
 async function sendForm(fields, subject) {
   const hasKey = !WEB3FORMS_KEY.startsWith('PASTE');
@@ -276,6 +276,61 @@ if (pfGrid) {
   }
 }
 
+/* ---------- Portfolio works: click an image to enlarge it ----------
+   Uses the #lightbox block at the end of portfolio.html. Prev/next move between the works of the same section. */
+(() => {
+  const lb = document.querySelector('#lightbox');
+  const cards = [...document.querySelectorAll('.wk-card:not(.is-empty)')].filter(c => c.tagName !== 'A' && c.querySelector('.wk-media img, .wk-media video'));
+  if (!lb || !cards.length) return;
+  const media = lb.querySelector('.lb-media'), title = lb.querySelector('.lb-cap h3'), desc = lb.querySelector('.lb-cap p');
+  const prevBtn = lb.querySelector('.lb-prev'), nextBtn = lb.querySelector('.lb-next');
+  let group = [], index = 0, lastFocus = null, startX = null;
+  const render = () => {
+    const card = group[index], src = card.querySelector('.wk-media img, .wk-media video');
+    media.textContent = '';
+    let el;
+    if (src.tagName === 'VIDEO') { el = document.createElement('video'); el.src = src.currentSrc || src.src; Object.assign(el, { controls: true, autoplay: true, loop: true, muted: true, playsInline: true }); }
+    else { el = document.createElement('img'); el.src = src.currentSrc || src.src; el.alt = src.alt || ''; }
+    media.appendChild(el);
+    title.textContent = card.querySelector('.wk-body h3')?.textContent || '';
+    desc.textContent = card.querySelector('.wk-body p')?.textContent || '';
+    prevBtn.hidden = nextBtn.hidden = group.length < 2;
+  };
+  const open = card => {
+    lastFocus = document.activeElement;
+    group = cards.filter(c => c.closest('.pf-cat') === card.closest('.pf-cat'));
+    index = group.indexOf(card);
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    render(); lb.querySelector('.lb-close').focus();
+  };
+  const close = () => { lb.hidden = true; media.textContent = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  const step = d => { index = (index + d + group.length) % group.length; render(); };
+  cards.forEach(card => {
+    const thumb = card.querySelector('.wk-media');
+    const label = card.querySelector('.wk-body h3')?.textContent || 'work';
+    thumb.setAttribute('role', 'button'); thumb.setAttribute('tabindex', '0'); thumb.setAttribute('aria-label', 'Enlarge: ' + label);
+    thumb.addEventListener('click', () => open(card));
+    thumb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); } });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if (!e.target.closest('.lb-media img, .lb-media video, .lb-cap, .lb-btn')) close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft' && group.length > 1) step(-1);
+    if (e.key === 'ArrowRight' && group.length > 1) step(1);
+  });
+  lb.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (startX === null || group.length < 2) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    startX = null;
+  });
+})();
+
 /* ---------- Portfolio sub-nav: highlight the section being viewed ---------- */
 const pfLinks = [...document.querySelectorAll('.pf-nav a[href^="#"]')];
 if (pfLinks.length && 'IntersectionObserver' in window) {
@@ -316,6 +371,19 @@ if (mailLinks.length) {
     if (await copy(address)) say(`Email copied: ${address}`);
   }));
 }
+
+/* ---------- Dismissible notice banner (projects page) ----------
+   The X closes it; it stays closed for the rest of the visit and shows again on the next visit. */
+(() => {
+  const notice = document.querySelector('#notice');
+  if (!notice) return;
+  const KEY = 'notice-closed:' + location.pathname;
+  try { if (sessionStorage.getItem(KEY) === '1') notice.hidden = true; } catch {}
+  notice.querySelector('.notice-close')?.addEventListener('click', () => {
+    notice.hidden = true;
+    try { sessionStorage.setItem(KEY, '1'); } catch {}
+  });
+})();
 
 /* ---------- Always open pages at the top ----------
    Some browsers restore an old scroll position, or an embedded video player takes focus and
