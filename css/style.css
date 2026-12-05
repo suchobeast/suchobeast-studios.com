@@ -419,3 +419,8 @@ a.wk-card:hover{transform:translateY(-4px);border-color:rgba(39,152,245,.6);box-
 .notice-close svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
 @keyframes notice-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.notice-banner{align-items:flex-start;padding:12px 52px 12px 16px}.notice-banner p{font-size:13px}.notice-icon{margin-top:1px}.notice-close{top:12px;transform:none}}
+
+/* ---------- footer credit ---------- */
+.footer-credit{margin:10px 0 0!important;font-size:11px;color:#59616d}
+.footer-credit a{color:#8b929d;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.footer-credit a:hover{color:var(--blue)}
