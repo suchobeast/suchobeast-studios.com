@@ -385,6 +385,55 @@ if (mailLinks.length) {
   });
 })();
 
+/* ---------- Projects: videos play only while they are on screen ----------
+   Videos marked data-lazyplay start when you scroll to them and pause when you leave (saves data and battery). */
+(() => {
+  const vids = [...document.querySelectorAll('video[data-lazyplay]')];
+  if (!vids.length) return;
+  if (reduceMotion) { vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); return; }
+  if (!('IntersectionObserver' in window)) { vids.forEach(v => v.play().catch(() => {})); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { threshold: .12 });
+  vids.forEach(v => io.observe(v));
+})();
+
+/* ---------- Projects: switch between the split screen and a single game ----------
+   #extinction / #pirates-era in the address open that game on its own; no hash = split screen.
+   The Back button and the browser's back button both return to the split screen. */
+(() => {
+  if (!document.querySelector('.sp-hero')) return;
+  const root = document.documentElement;
+  const VIEWS = { '#extinction': 'extinction', '#pirates-era': 'pirates-era' };
+  const NAMES = { extinction: 'EXTINCTION', 'pirates-era': 'PIRATES ERA' };
+  const baseTitle = document.title;
+  const viewFromHash = () => VIEWS[location.hash] || 'home';
+  let lastPanel = null;
+  const apply = (view, initial = false) => {
+    root.dataset.pjview = view;
+    document.title = view === 'home' ? baseTitle : `${NAMES[view]} · ${baseTitle}`;
+    if (initial) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const target = view === 'home' ? (lastPanel || document.querySelector('.sp-panel')) : document.querySelector('.pj-back');
+    if (target) target.focus({ preventScroll: true });
+  };
+  document.querySelectorAll('.sp-panel[href^="#"]').forEach(panel => panel.addEventListener('click', e => {
+    e.preventDefault();
+    lastPanel = panel;
+    history.pushState(null, '', panel.getAttribute('href'));
+    apply(VIEWS[panel.getAttribute('href')] || 'home');
+  }));
+  document.querySelector('.pj-back')?.addEventListener('click', e => {
+    e.preventDefault();
+    history.pushState(null, '', location.pathname + location.search);
+    apply('home');
+  });
+  const onNavigate = () => { const v = viewFromHash(); if (root.dataset.pjview !== v) apply(v); };
+  window.addEventListener('popstate', onNavigate);
+  window.addEventListener('hashchange', onNavigate);
+  apply(viewFromHash(), true);
+})();
+
 /* ---------- Always open pages at the top ----------
    Some browsers restore an old scroll position, or an embedded video player takes focus and
    scrolls the page down (it looked like "Team" opened the contact form). Unless the link has a
