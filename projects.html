@@ -27,6 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chooses the view (split screen or one game) from the address before the page is painted -->
+  <script>document.documentElement.dataset.pjview=({'#extinction':'extinction','#pirates-era':'pirates-era'})[location.hash]||'home';</script>
   <!-- Styles and scripts -->
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -61,69 +63,77 @@
     </nav>
   </header>
 
-  <!-- ===== Notice: layout rework (delete this whole block when the rework is done; change the text below if you like) ===== -->
-  <div class="notice-banner" id="notice" role="status">
-    <svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-    <p><strong>Heads up:</strong> the layout of this page is going to be reworked soon, so some things may look different.</p>
-    <button class="notice-close" type="button" aria-label="Close notice">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
 
   <!-- ===== Page content ===== -->
   <main>
-    <!-- ===== Projects intro and game cards (click a card to open its details below) ===== -->
-    <section class="pj-page">
-      <div class="pj-inner">
-        <h1 class="type-on-view">Projects</h1>
-        <p class="pj-sub reveal">A selection of games we are actively developing.</p>
-        <!-- Game cards -->
-        <div class="pj-grid">
-          <button class="pcard reveal" type="button" data-target="extinction" aria-expanded="false" aria-controls="extinction" style="background-image:url(assets/images/extinction-poster.jpg)">
-            <span class="pcard-label">
-              <img src="assets/images/extinction-logo.png" alt="">
-              <span>EXTINCTION</span>
-            </span>
-          </button>
-          <button class="pcard reveal" type="button" data-target="pirates-era" aria-expanded="false" aria-controls="pirates-era" style="background-image:url(assets/images/pirates-era-poster.jpg)">
-            <span class="pcard-label">
-              <img src="assets/images/pirates-era-logo.png" alt="">
-              <span>PIRATES ERA</span>
-            </span>
-          </button>
-        </div>
-        <p class="pj-hint reveal">Click to explore the project</p>
-      </div>
-    </section>
+  <!-- Back button (top right): shown only when a single game is open, returns to the split screen -->
+  <a class="pj-back" href="#" aria-label="Back to all projects">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    Back
+  </a>
 
-    <!-- ===== EXTINCTION details: video, logo, description, buttons, image slider and FAQ ===== -->
-    <section class="pdetail" id="extinction" hidden aria-label="Extinction">
-      <!-- Banner video -->
-      <div class="pd-banner">
-        <video muted loop playsinline preload="none" poster="assets/images/extinction-poster.jpg">
-          <source src="assets/videos/extinction-showcase.mp4" type="video/mp4">
-        </video>
+  <!-- ===== Split hero: one half per game (hover to widen a half). Click opens that game on its own; the Back button returns here ===== -->
+  <section class="sp-hero">
+    <h1 class="sp-title">Projects</h1>
+    <!-- EXTINCTION: left/right half (click scrolls to its section below) -->
+    <a class="sp-panel" href="#extinction" aria-label="Discover EXTINCTION">
+      <video class="sp-video" data-lazyplay autoplay muted loop playsinline preload="metadata" poster="assets/images/extinction-poster.jpg">
+        <source src="assets/videos/extinction-showcase.mp4" type="video/mp4">
+      </video>
+      <div class="sp-shade"></div>
+      <div class="sp-content">
+        <img class="sp-logo" src="assets/images/extinction-logo.png" alt="EXTINCTION">
+        <p class="sp-line">Survive, hunt and rule the island.</p>
+        <span class="sp-cta">Discover <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
       </div>
-      <h2 class="sr-only">Extinction</h2>
-      <!-- Game logo -->
-      <img class="pd-logo" src="assets/images/extinction-logo.png" alt="">
-      <!-- Description and buttons (Check Wiki / Discord links) -->
-      <div class="pd-info">
-        <p class="pd-tag">ROBLOX EXPERIENCE</p>
-        <p class="pd-desc">Explore numerous ecosystems, play as unique creatures, survive, hunt and rule the island. Join our Discord to follow the development, share your ideas and meet other players.</p>
-        <div class="pd-actions">
-          <a class="button button-blue" href="https://extinction-official.fandom.com/wiki/Extinction_Wiki" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-wiki"/></svg>
-            Check Wiki
-            <span>↗</span>
-          </a>
-          <a class="button button-line" href="https://discord.gg/Aknn99nTuk" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-discord"/></svg>
-            Join the Discord
-            <span>↗</span>
-          </a>
+    </a>
+    <!-- PIRATES ERA: left/right half (click scrolls to its section below) -->
+    <a class="sp-panel" href="#pirates-era" aria-label="Discover PIRATES ERA">
+      <video class="sp-video" data-lazyplay autoplay muted loop playsinline preload="metadata" poster="assets/images/pirates-era-poster.jpg">
+        <source src="assets/videos/pirates-era-showcase.mp4" type="video/mp4">
+      </video>
+      <div class="sp-shade"></div>
+      <div class="sp-content">
+        <img class="sp-logo" src="assets/images/pirates-era-logo.png" alt="PIRATES ERA">
+        <p class="sp-line">Become the next King Of The Pirates.</p>
+        <span class="sp-cta">Discover <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ===== EXTINCTION: full-width section (video, logo, description, buttons, image slider and FAQ) ===== -->
+  <section class="gs" id="extinction" aria-label="EXTINCTION">
+    <div class="gs-intro">
+      <!-- Background video (assets/videos/extinction-showcase.mp4) -->
+      <video class="gs-video" data-lazyplay muted loop playsinline preload="none" poster="assets/images/extinction-poster.jpg">
+        <source src="assets/videos/extinction-showcase.mp4" type="video/mp4">
+      </video>
+      <div class="gs-shade"></div>
+      <div class="gs-content">
+        <div class="gs-box">
+          <h2 class="sr-only">EXTINCTION</h2>
+          <!-- Game logo -->
+          <img class="gs-logo" src="assets/images/extinction-logo.png" alt="">
+          <p class="gs-tag">ROBLOX EXPERIENCE</p>
+          <!-- Description: edit the text here -->
+          <p class="gs-desc">Explore numerous ecosystems, play as unique creatures, survive, hunt and rule the island. Join our Discord to follow the development, share your ideas and meet other players.</p>
+          <!-- Buttons (Check Wiki / Discord links) -->
+          <div class="pd-actions">
+            <a class="button button-blue" href="https://extinction-official.fandom.com/wiki/Extinction_Wiki" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wiki"/></svg>
+              Check Wiki
+              <span>↗</span>
+            </a>
+            <a class="button button-line" href="https://discord.gg/Aknn99nTuk" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-discord"/></svg>
+              Join the Discord
+              <span>↗</span>
+            </a>
+          </div>
         </div>
       </div>
+    </div>
+    <div class="gs-details">
       <!-- Image slider: copy a <figure class="slide"> block to add an image -->
       <div class="slider" role="region" aria-roledescription="carousel" aria-label="Extinction gallery" tabindex="0">
         <div class="slides">
@@ -179,36 +189,42 @@
           </details>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===== PIRATES ERA details: video, logo, description, buttons, image slider and FAQ ===== -->
-    <section class="pdetail" id="pirates-era" hidden aria-label="Pirates Era">
-      <!-- Banner video -->
-      <div class="pd-banner">
-        <video muted loop playsinline preload="none" poster="assets/images/pirates-era-poster.jpg">
-          <source src="assets/videos/pirates-era-showcase.mp4" type="video/mp4">
-        </video>
-      </div>
-      <h2 class="sr-only">Pirates Era</h2>
-      <!-- Game logo -->
-      <img class="pd-logo" src="assets/images/pirates-era-logo.png" alt="">
-      <!-- Description and buttons (Check Wiki / Discord links) -->
-      <div class="pd-info">
-        <p class="pd-tag">ROBLOX EXPERIENCE</p>
-        <p class="pd-desc">A One Piece inspired battleground game. Play as your favourite characters, fight your way through the seas and become the next King Of The Pirates. Join our Discord to follow the development and meet the crew.</p>
-        <div class="pd-actions">
-          <a class="button button-blue" href="https://pirates-era-roblox.fandom.com/wiki/Pirates_Era_Wiki" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-wiki"/></svg>
-            Check Wiki
-            <span>↗</span>
-          </a>
-          <a class="button button-line" href="https://discord.gg/PXRrnYbssF" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-discord"/></svg>
-            Join the Discord
-            <span>↗</span>
-          </a>
+  <!-- ===== PIRATES ERA: full-width section (video, logo, description, buttons, image slider and FAQ) ===== -->
+  <section class="gs gs-rev" id="pirates-era" aria-label="PIRATES ERA">
+    <div class="gs-intro">
+      <!-- Background video (assets/videos/pirates-era-showcase.mp4) -->
+      <video class="gs-video" data-lazyplay muted loop playsinline preload="none" poster="assets/images/pirates-era-poster.jpg">
+        <source src="assets/videos/pirates-era-showcase.mp4" type="video/mp4">
+      </video>
+      <div class="gs-shade"></div>
+      <div class="gs-content">
+        <div class="gs-box">
+          <h2 class="sr-only">PIRATES ERA</h2>
+          <!-- Game logo -->
+          <img class="gs-logo" src="assets/images/pirates-era-logo.png" alt="">
+          <p class="gs-tag">ROBLOX EXPERIENCE</p>
+          <!-- Description: edit the text here -->
+          <p class="gs-desc">A One Piece inspired battleground game. Play as your favourite characters, fight your way through the seas and become the next King Of The Pirates. Join our Discord to follow the development and meet the crew.</p>
+          <!-- Buttons (Check Wiki / Discord links) -->
+          <div class="pd-actions">
+            <a class="button button-blue" href="https://pirates-era-roblox.fandom.com/wiki/Pirates_Era_Wiki" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-wiki"/></svg>
+              Check Wiki
+              <span>↗</span>
+            </a>
+            <a class="button button-line" href="https://discord.gg/PXRrnYbssF" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-discord"/></svg>
+              Join the Discord
+              <span>↗</span>
+            </a>
+          </div>
         </div>
       </div>
+    </div>
+    <div class="gs-details">
       <!-- Image slider: copy a <figure class="slide"> block to add an image -->
       <div class="slider" role="region" aria-roledescription="carousel" aria-label="Pirates Era gallery" tabindex="0">
         <div class="slides">
@@ -259,10 +275,11 @@
           </details>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===== Community links ===== -->
-    <section class="pj-cta">
+  <!-- ===== Community links ===== -->
+  <section class="pj-cta">
       <div class="pj-cta-inner">
         <p class="eyebrow reveal">JOIN THE COMMUNITY</p>
         <h2 class="type-on-view">Play, follow and<br><span>shape what comes next.</span></h2>
@@ -286,7 +303,7 @@
         </div>
       </div>
     </section>
-  </main>
+</main>
 
   <!-- ===== Footer: links, social icons and legal text ===== -->
   <footer class="site-footer">
