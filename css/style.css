@@ -424,3 +424,73 @@ a.wk-card:hover{transform:translateY(-4px);border-color:rgba(39,152,245,.6);box-
 .footer-credit{margin:10px 0 0!important;font-size:11px;color:#59616d}
 .footer-credit a{color:#8b929d;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
 .footer-credit a:hover{color:var(--blue)}
+
+/* ---------- projects: split hero (one half per game) ---------- */
+.sp-hero{position:relative;display:flex;height:calc(100vh - 76px);min-height:560px;max-height:900px;overflow:hidden;background:#0b0c0f}
+.sp-title{position:absolute;top:26px;left:50%;z-index:4;margin:0;padding:7px 18px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#fff;background:rgba(10,12,16,.55);backdrop-filter:blur(8px);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.sp-panel{position:relative;display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;overflow:hidden;color:#fff;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.sp-panel+.sp-panel{border-left:1px solid rgba(255,255,255,.16)}
+.sp-panel::after{content:"";position:absolute;inset:0;z-index:1;background:#05080c;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.sp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform .8s ease}
+.sp-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,12,.8),rgba(5,8,12,.3) 55%,rgba(5,8,12,.5))}
+.sp-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 7%;text-align:center}
+.sp-logo{display:block;height:clamp(120px,26vh,240px);width:auto;max-width:92%;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.65));transition:transform .5s ease}
+.sp-line{margin:18px 0 24px;max-width:340px;color:#e6e9ee;font-size:clamp(14px,1.5vw,18px);font-weight:500;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.sp-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(10,12,16,.38);backdrop-filter:blur(6px);font-size:13px;font-weight:600;transition:background .3s,border-color .3s,transform .3s}
+.sp-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:sp-bob 1.8s ease-in-out infinite}
+@keyframes sp-bob{0%,100%{transform:translateX(-1px)}50%{transform:translateX(3px)}}
+@media(hover:hover) and (min-width:761px){
+  .sp-panel:hover{flex-grow:1.45}
+  .sp-hero:hover .sp-panel:not(:hover)::after{opacity:.45}
+  .sp-panel:hover .sp-video{transform:scale(1)}
+  .sp-panel:hover .sp-logo{transform:scale(1.05)}
+  .sp-panel:hover .sp-cta{transform:translateY(-2px);border-color:var(--blue);background:var(--blue)}
+}
+.sp-panel:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+/* ---------- projects: full-width game sections ---------- */
+.gs{color:#fff;background:var(--dark)}
+.gs-intro{position:relative;display:flex;align-items:center;min-height:max(560px,calc(100vh - 82px));overflow:hidden;background:#0b1118}
+.gs-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gs-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,20,.85),rgba(16,17,20,0) 14%),linear-gradient(90deg,rgba(5,8,12,.9),rgba(5,8,12,.52) 54%,rgba(5,8,12,.12)),linear-gradient(0deg,var(--dark),rgba(16,17,20,0) 26%)}
+.gs-rev .gs-shade{background:linear-gradient(180deg,rgba(16,17,20,.85),rgba(16,17,20,0) 14%),linear-gradient(270deg,rgba(5,8,12,.9),rgba(5,8,12,.52) 54%,rgba(5,8,12,.12)),linear-gradient(0deg,var(--dark),rgba(16,17,20,0) 26%)}
+.gs-content{position:relative;z-index:2;display:flex;width:min(1200px,90%);margin:0 auto;padding:90px 0 120px}
+.gs-rev .gs-content{justify-content:flex-end}
+.gs-box{max-width:520px}
+.gs-rev .gs-box{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.gs-logo{display:block;height:clamp(120px,26vh,240px);width:auto;max-width:100%;margin:0 0 22px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.65))}
+.gs-tag{margin:0 0 12px;color:#9fd2ff;font-size:11px;font-weight:700;letter-spacing:.14em}
+.gs-desc{margin:0 0 30px;color:#d5dae1;font-size:17px;line-height:1.6}
+.gs .pd-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px}
+.gs-rev .pd-actions{justify-content:flex-end}
+.gs-details{padding:20px 5% 110px}
+.gs-details .slider{margin:0 auto}
+.gs-details .pd-faq{margin-top:90px}
+@media(max-width:760px){
+  .sp-hero{flex-direction:column;height:auto;min-height:0;max-height:none}
+  .sp-panel{min-height:max(320px,calc(50vh - 34px))}
+  .sp-panel+.sp-panel{border-left:0;border-top:1px solid rgba(255,255,255,.16)}
+  .sp-title{top:14px}
+  .sp-logo{height:clamp(90px,16vh,150px)}
+  .sp-line{margin:12px 0 16px}
+  .gs-intro{min-height:max(520px,calc(100vh - 68px))}
+  .gs-shade,.gs-rev .gs-shade{background:linear-gradient(180deg,rgba(16,17,20,.85),rgba(16,17,20,0) 12%),linear-gradient(0deg,rgba(5,8,12,.95),rgba(5,8,12,.62) 62%,rgba(5,8,12,.38))}
+  .gs-content,.gs-rev .gs-content{justify-content:flex-start;padding:70px 0 80px}
+  .gs-rev .gs-box{align-items:flex-start;text-align:left}
+  .gs-rev .pd-actions{justify-content:flex-start}
+  .gs-logo{height:clamp(100px,18vh,170px)}
+  .gs-desc{font-size:15px}
+  .gs-details{padding:10px 5% 80px}
+  .gs-details .pd-faq{margin-top:64px}
+}
+
+/* ---------- projects: one view at a time (split screen / single game) ---------- */
+html[data-pjview="home"] .gs{display:none}
+html[data-pjview="extinction"] .sp-hero,html[data-pjview="extinction"] #pirates-era{display:none}
+html[data-pjview="pirates-era"] .sp-hero,html[data-pjview="pirates-era"] #extinction{display:none}
+html[data-pjview] .sp-hero,html[data-pjview] .gs{animation:pj-view-in .5s ease both}
+@keyframes pj-view-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pj-back{position:fixed;top:92px;right:22px;z-index:25;display:none;align-items:center;gap:8px;padding:10px 18px 10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;background:rgba(10,12,16,.62);backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:13px;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
+.pj-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pj-back:hover{background:var(--blue);border-color:var(--blue);transform:translateX(-2px)}
+html[data-pjview="extinction"] .pj-back,html[data-pjview="pirates-era"] .pj-back{display:inline-flex}
+@media(max-width:760px){.pj-back{top:82px;right:14px;padding:9px 15px 9px 12px}}
